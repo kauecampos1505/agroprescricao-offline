@@ -3,92 +3,144 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AgroPrescrição Offline — prescrição de pulverização a taxa variável a partir do satélite Sentinel-2, com plano de missão para drone e relatório de economia. Offline, gratuito e em português." />
   <title>AgroPrescrição Offline — Pulverização a taxa variável</title>
+  <link rel="icon" type="image/svg+xml" href="/static/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
   <header class="topo">
-    <img src="/static/logo.png" alt="AgroPrescrição Offline" class="logo" />
-    <div>
-      <h1>AgroPrescrição Offline</h1>
-      <p>Pulverização a taxa variável a partir do satélite Sentinel-2 — offline, em português, gratuito.</p>
+    <div class="topo-inner">
+      <img src="/static/logo.png" alt="Logotipo do AgroPrescrição Offline: drone sobre plantação" class="logo" width="52" height="52" />
+      <div>
+        <h1>AgroPrescrição Offline</h1>
+        <p class="tagline">Do satélite ao drone, offline e em português.</p>
+      </div>
+      <span class="selo">v0.1.0 · demonstração</span>
     </div>
-    <span class="selo">v0.1.0 · demonstração</span>
   </header>
 
+  <section class="hero" aria-labelledby="titulo-hero">
+    <div class="hero-inner">
+      <h2 id="titulo-hero">Pulverize só onde a planta precisa. <span class="destaque-texto">Economize defensivo.</span></h2>
+      <p>O AgroPrescrição Offline transforma imagens gratuitas do satélite Sentinel-2 em um mapa de prescrição por zona — e gera o plano de voo do drone de pulverização. Sem nuvem paga, sem internet no campo.</p>
+      <div class="hero-acoes">
+        <a class="botao primario" href="#painel">Começar agora</a>
+        <a class="botao" href="#como-funciona">Como funciona</a>
+      </div>
+      <ol class="passos" id="como-funciona">
+        <li>
+          <span class="numero" aria-hidden="true">1</span>
+          <div><strong>Satélite</strong><span>Imagens gratuitas do Sentinel-2 (revisita de ~5 dias).</span></div>
+        </li>
+        <li>
+          <span class="numero" aria-hidden="true">2</span>
+          <div><strong>Zonas de vigor</strong><span>NDVI divide o talhão em 3 zonas: baixo, médio e alto vigor.</span></div>
+        </li>
+        <li>
+          <span class="numero" aria-hidden="true">3</span>
+          <div><strong>Prescrição</strong><span>Cada zona recebe uma dose diferente — editável por você.</span></div>
+        </li>
+        <li>
+          <span class="numero" aria-hidden="true">4</span>
+          <div><strong>Drone</strong><span>Plano de voo em MAVLink ou DJI, com economia em litros e R$.</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <main>
-    <section class="painel">
+    <section class="card painel" id="painel" aria-labelledby="titulo-painel">
+      <h2 id="titulo-painel">Seu talhão</h2>
+      <p class="subtitulo-secao">Desenhe o talhão no mapa ou carregue o talhão de demonstração para ver o fluxo completo.</p>
+
       <div class="botoes">
-        <button id="btn-demo" class="primario">Carregar talhão de demonstração</button>
-        <button id="btn-limpar">Limpar</button>
+        <button id="btn-demo" type="button" class="primario">Carregar talhão de demonstração</button>
+        <button id="btn-limpar" type="button">Limpar</button>
         <span class="dica">Ou desenhe o seu talhão no mapa (ícone de polígono, canto superior esquerdo).</span>
       </div>
 
       <form id="form-parametros">
-        <label>Dose de referência (L/ha)
-          <input type="number" id="dose" value="100" min="1" step="1" />
+        <label for="dose">Dose de referência (L/ha)
+          <input type="number" id="dose" name="dose" value="100" min="1" step="1" />
         </label>
-        <label>Preço da calda (R$/L)
-          <input type="number" id="preco" value="2.50" min="0" step="0.01" />
+        <label for="preco">Preço da calda (R$/L)
+          <input type="number" id="preco" name="preco" value="2.50" min="0" step="0.01" />
         </label>
-        <label>Largura de faixa (m)
-          <input type="number" id="faixa" value="5" min="1" step="0.5" />
+        <label for="faixa">Largura de faixa (m)
+          <input type="number" id="faixa" name="faixa" value="5" min="1" step="0.5" />
         </label>
-        <label>Altitude de voo (m)
-          <input type="number" id="altitude" value="3" min="1" step="0.5" />
+        <label for="altitude">Altitude de voo (m)
+          <input type="number" id="altitude" name="altitude" value="3" min="1" step="0.5" />
         </label>
-        <label>Velocidade (m/s)
-          <input type="number" id="velocidade" value="5" min="1" step="0.5" />
+        <label for="velocidade">Velocidade (m/s)
+          <input type="number" id="velocidade" name="velocidade" value="5" min="1" step="0.5" />
         </label>
         <button type="submit" class="primario">Recalcular prescrição</button>
       </form>
-      <p id="status" class="status">Desenhe um talhão ou carregue a demonstração para começar.</p>
+      <p id="status" class="status" role="status" aria-live="polite">Desenhe um talhão ou carregue a demonstração para começar.</p>
     </section>
 
-    <section class="mapa-area">
+    <section class="mapa-area" aria-label="Mapa do talhão">
       <div id="mapa"></div>
-      <div class="legenda">
+      <div class="legenda" aria-label="Legenda das zonas de vigor">
         <strong>Zonas de vigor (NDVI)</strong>
         <span><i style="background:#d73027"></i>Zona 1 — baixo vigor · dose maior</span>
-        <span><i style="background:#fee08b"></i>Zona 2 — vigor médio · dose de referência</span>
+        <span><i style="background:#f59e0b"></i>Zona 2 — vigor médio · dose de referência</span>
         <span><i style="background:#1a9850"></i>Zona 3 — alto vigor · dose menor</span>
       </div>
     </section>
 
-    <section class="resultados" id="resultados" hidden>
+    <section class="card resultados" id="resultados" hidden aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados">Resultado da prescrição</h2>
+      <p class="subtitulo-secao">Taxa variável vs. dose uniforme — valores em litros e reais.</p>
+
       <div class="cartoes">
-        <div class="cartao"><span>Área total</span><strong id="area">—</strong></div>
-        <div class="cartao"><span>NDVI médio</span><strong id="ndvi">—</strong></div>
-        <div class="cartao"><span>Volume (taxa variável)</span><strong id="volume">—</strong></div>
-        <div class="cartao destaque"><span>Economia vs. dose uniforme</span><strong id="economia">—</strong></div>
-        <div class="cartao"><span>Missão do drone</span><strong id="missao">—</strong></div>
+        <div class="cartao"><span class="rotulo">Área total</span><strong class="valor" id="area">—</strong></div>
+        <div class="cartao"><span class="rotulo">NDVI médio</span><strong class="valor" id="ndvi">—</strong></div>
+        <div class="cartao"><span class="rotulo">Volume (taxa variável)</span><strong class="valor" id="volume">—</strong></div>
+        <div class="cartao destaque"><span class="rotulo">Economia vs. dose uniforme</span><strong class="valor" id="economia">—</strong></div>
+        <div class="cartao"><span class="rotulo">Missão do drone</span><strong class="valor" id="missao">—</strong></div>
       </div>
 
       <h2>Prescrição por zona</h2>
-      <table id="tabela-prescricao">
-        <thead>
-          <tr><th>Zona</th><th>Área (ha)</th><th>NDVI médio</th><th>Fator</th><th>Dose (L/ha)</th><th>Volume (L)</th><th>Custo (R$)</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+      <div class="tabela-envoltorio">
+        <table id="tabela-prescricao">
+          <thead>
+            <tr><th scope="col">Zona</th><th scope="col">Área (ha)</th><th scope="col">NDVI médio</th><th scope="col">Fator</th><th scope="col">Dose (L/ha)</th><th scope="col">Volume (L)</th><th scope="col">Custo (R$)</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
 
       <h2>Plano de voo</h2>
       <div class="botoes">
-        <a id="dl-mavlink" class="botao" href="/api/demo/missao?formato=mavlink" download>Baixar missão MAVLink (.waypoints)</a>
+        <a id="dl-mavlink" class="botao primario" href="/api/demo/missao?formato=mavlink" download>Baixar missão MAVLink (.waypoints)</a>
         <a id="dl-dji" class="botao" href="/api/demo/missao?formato=dji" download>Baixar missão DJI (.csv)</a>
       </div>
       <p class="aviso">
-        Os valores desta página são uma <strong>demonstração com dados sintéticos</strong>.
+        <span class="icone-aviso" aria-hidden="true">!</span>
+        <span>Os valores desta página são uma <strong>demonstração com dados sintéticos</strong>.
         Para dados reais de satélite, use a CLI (<code>agroprescricao sentinel fetch</code>)
-        e valide a prescrição com um agrônomo antes de aplicar.
+        e valide a prescrição com um agrônomo antes de aplicar.</span>
       </p>
     </section>
   </main>
 
   <footer>
-    <p>AgroPrescrição Offline · MIT · por Kauê Cerqueira Martins Campos · Feira de Santana, Bahia</p>
+    <div class="rodape-inner">
+      <img src="/static/logo.png" alt="" class="logo" width="36" height="36" />
+      <p>AgroPrescrição Offline · Licença MIT · por Kauê Cerqueira Martins Campos · Feira de Santana, Bahia</p>
+      <nav class="links" aria-label="Links do projeto">
+        <a href="https://github.com/kauecampos1505/agroprescricao-offline">GitHub</a>
+        <a href="https://github.com/kauecampos1505/agroprescricao-offline#início-rápido">Documentação</a>
+      </nav>
+    </div>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
