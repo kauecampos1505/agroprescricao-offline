@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Saídas e dados locais (não versionar downloads nem resultados)
+data/
+saida-demo/
+saida*/
+*.zip
+*.npz
+*.npy
+
+# Credenciais (nunca versionar)
+.env
+*.env
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Testes e cobertura
+.pytest_cache/
+.coverage
+htmlcov/
