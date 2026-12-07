@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "properties": {
+    "nome": "Talhão Demonstração — Feira de Santana/BA"
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -38.968,
+          -12.258
+        ],
+        [
+          -38.9635,
+          -12.258
+        ],
+        [
+          -38.9635,
+          -12.2535
+        ],
+        [
+          -38.968,
+          -12.2535
+        ],
+        [
+          -38.968,
+          -12.258
+        ]
+      ]
+    ]
+  }
+}
