@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agroprescricao-offline"
+version = "0.1.0"
+description = "Prescrição de pulverização a taxa variável a partir do satélite Sentinel-2 — offline, em pt-BR."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Kauê Cerqueira Martins Campos", email = "kauecampos1505@gmail.com" },
+]
+keywords = [
+    "agricultura-de-precisao",
+    "sentinel-2",
+    "ndvi",
+    "drone",
+    "pulverizacao",
+    "taxa-variavel",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+    "numpy>=1.26",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+web = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "pydantic>=2.6",
+]
+sentinel = [
+    "rasterio>=1.3",
+]
+dev = [
+    "agroprescricao-offline[web,sentinel]",
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/kauecampos1505/agroprescricao-offline"
+Repository = "https://github.com/kauecampos1505/agroprescricao-offline"
+Issues = "https://github.com/kauecampos1505/agroprescricao-offline/issues"
+
+[project.scripts]
+agroprescricao = "agroprescricao.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
