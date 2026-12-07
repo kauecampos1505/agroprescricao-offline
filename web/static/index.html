@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgroPrescrição Offline — Pulverização a taxa variável</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topo">
+    <img src="/static/logo.png" alt="AgroPrescrição Offline" class="logo" />
+    <div>
+      <h1>AgroPrescrição Offline</h1>
+      <p>Pulverização a taxa variável a partir do satélite Sentinel-2 — offline, em português, gratuito.</p>
+    </div>
+    <span class="selo">v0.1.0 · demonstração</span>
+  </header>
+
+  <main>
+    <section class="painel">
+      <div class="botoes">
+        <button id="btn-demo" class="primario">Carregar talhão de demonstração</button>
+        <button id="btn-limpar">Limpar</button>
+        <span class="dica">Ou desenhe o seu talhão no mapa (ícone de polígono, canto superior esquerdo).</span>
+      </div>
+
+      <form id="form-parametros">
+        <label>Dose de referência (L/ha)
+          <input type="number" id="dose" value="100" min="1" step="1" />
+        </label>
+        <label>Preço da calda (R$/L)
+          <input type="number" id="preco" value="2.50" min="0" step="0.01" />
+        </label>
+        <label>Largura de faixa (m)
+          <input type="number" id="faixa" value="5" min="1" step="0.5" />
+        </label>
+        <label>Altitude de voo (m)
+          <input type="number" id="altitude" value="3" min="1" step="0.5" />
+        </label>
+        <label>Velocidade (m/s)
+          <input type="number" id="velocidade" value="5" min="1" step="0.5" />
+        </label>
+        <button type="submit" class="primario">Recalcular prescrição</button>
+      </form>
+      <p id="status" class="status">Desenhe um talhão ou carregue a demonstração para começar.</p>
+    </section>
+
+    <section class="mapa-area">
+      <div id="mapa"></div>
+      <div class="legenda">
+        <strong>Zonas de vigor (NDVI)</strong>
+        <span><i style="background:#d73027"></i>Zona 1 — baixo vigor · dose maior</span>
+        <span><i style="background:#fee08b"></i>Zona 2 — vigor médio · dose de referência</span>
+        <span><i style="background:#1a9850"></i>Zona 3 — alto vigor · dose menor</span>
+      </div>
+    </section>
+
+    <section class="resultados" id="resultados" hidden>
+      <div class="cartoes">
+        <div class="cartao"><span>Área total</span><strong id="area">—</strong></div>
+        <div class="cartao"><span>NDVI médio</span><strong id="ndvi">—</strong></div>
+        <div class="cartao"><span>Volume (taxa variável)</span><strong id="volume">—</strong></div>
+        <div class="cartao destaque"><span>Economia vs. dose uniforme</span><strong id="economia">—</strong></div>
+        <div class="cartao"><span>Missão do drone</span><strong id="missao">—</strong></div>
+      </div>
+
+      <h2>Prescrição por zona</h2>
+      <table id="tabela-prescricao">
+        <thead>
+          <tr><th>Zona</th><th>Área (ha)</th><th>NDVI médio</th><th>Fator</th><th>Dose (L/ha)</th><th>Volume (L)</th><th>Custo (R$)</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h2>Plano de voo</h2>
+      <div class="botoes">
+        <a id="dl-mavlink" class="botao" href="/api/demo/missao?formato=mavlink" download>Baixar missão MAVLink (.waypoints)</a>
+        <a id="dl-dji" class="botao" href="/api/demo/missao?formato=dji" download>Baixar missão DJI (.csv)</a>
+      </div>
+      <p class="aviso">
+        Os valores desta página são uma <strong>demonstração com dados sintéticos</strong>.
+        Para dados reais de satélite, use a CLI (<code>agroprescricao sentinel fetch</code>)
+        e valide a prescrição com um agrônomo antes de aplicar.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>AgroPrescrição Offline · MIT · por Kauê Cerqueira Martins Campos · Feira de Santana, Bahia</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
