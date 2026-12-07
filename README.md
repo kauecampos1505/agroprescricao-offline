@@ -4,6 +4,8 @@
 
 <h1 align="center">AgroPrescrição Offline</h1>
 
+<p align="center"><em>Do satélite ao drone, offline e em português.</em></p>
+
 <p align="center">
   <strong>Prescrição de pulverização a taxa variável para o pequeno e médio produtor brasileiro — a partir de imagens gratuitas do satélite Sentinel-2, com plano de missão para drone e relatório de economia.</strong>
 </p>
