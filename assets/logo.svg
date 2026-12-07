@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AgroPrescrição Offline — drone sobre plantação">
+  <title>AgroPrescrição Offline</title>
+  <!-- Fundo -->
+  <rect width="512" height="512" rx="96" fill="#ffffff"/>
+  <!-- Fileiras da plantação (perspectiva) -->
+  <g stroke-linecap="round">
+    <path d="M40 400 L180 300" stroke="#14532d" stroke-width="16"/>
+    <path d="M90 420 L205 300" stroke="#7ac70c" stroke-width="16"/>
+    <path d="M145 440 L230 300" stroke="#14532d" stroke-width="16"/>
+    <path d="M205 452 L252 300" stroke="#7ac70c" stroke-width="16"/>
+    <path d="M256 455 L256 300" stroke="#14532d" stroke-width="16"/>
+    <path d="M307 452 L260 300" stroke="#7ac70c" stroke-width="16"/>
+    <path d="M367 440 L282 300" stroke="#14532d" stroke-width="16"/>
+    <path d="M422 420 L307 300" stroke="#7ac70c" stroke-width="16"/>
+    <path d="M472 400 L332 300" stroke="#14532d" stroke-width="16"/>
+  </g>
+  <!-- Folha -->
+  <path d="M256 296 C222 260 216 214 256 168 C296 214 290 260 256 296 Z" fill="#7ac70c"/>
+  <path d="M256 290 C252 250 252 210 256 176" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Drone -->
+  <g fill="#14532d">
+    <ellipse cx="256" cy="128" rx="42" ry="34"/>
+    <path d="M222 108 L168 66" stroke="#14532d" stroke-width="14" stroke-linecap="round"/>
+    <path d="M290 108 L344 66" stroke="#14532d" stroke-width="14" stroke-linecap="round"/>
+    <path d="M222 148 L168 190" stroke="#14532d" stroke-width="14" stroke-linecap="round"/>
+    <path d="M290 148 L344 190" stroke="#14532d" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <!-- Rotores -->
+  <g fill="none" stroke="#14532d" stroke-width="10">
+    <circle cx="160" cy="58" r="30"/>
+    <circle cx="352" cy="58" r="30"/>
+    <circle cx="160" cy="198" r="30"/>
+    <circle cx="352" cy="198" r="30"/>
+  </g>
+  <g fill="#7ac70c">
+    <circle cx="160" cy="58" r="12"/>
+    <circle cx="352" cy="58" r="12"/>
+    <circle cx="160" cy="198" r="12"/>
+    <circle cx="352" cy="198" r="12"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="160" cy="58" r="4"/>
+    <circle cx="352" cy="58" r="4"/>
+    <circle cx="160" cy="198" r="4"/>
+    <circle cx="352" cy="198" r="4"/>
+  </g>
+</svg>
