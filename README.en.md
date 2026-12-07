@@ -1,4 +1,10 @@
+<p align="center">
+  <img src="assets/logo.png" alt="AgroPrescrição Offline" width="160" />
+</p>
+
 # AgroPrescrição Offline — English summary
+
+<p align="center"><em>From satellite to drone, offline and in Portuguese.</em></p>
 
 **Variable-rate spraying prescription for small and medium Brazilian farmers — from free Sentinel-2 satellite imagery, with a drone mission plan and a savings report. Offline, open-source (MIT).**
 
