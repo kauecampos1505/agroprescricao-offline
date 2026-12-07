@@ -28,6 +28,17 @@
 
   var el = function (id) { return document.getElementById(id); };
   var statusEl = el("status");
+  var btnDemo = el("btn-demo");
+  var btnRecalcular = document.querySelector('#form-parametros button[type="submit"]');
+
+  /* Estado de carregamento: desabilita os botões e mostra o spinner no status. */
+  function setCarregando(ativo) {
+    btnDemo.disabled = ativo;
+    btnRecalcular.disabled = ativo;
+    statusEl.classList.toggle("carregando", ativo);
+  }
+
+  var coresZona = { 1: "#d73027", 2: "#f59e0b", 3: "#1a9850" };
 
   function formatar(n, casas) {
     return Number(n).toLocaleString("pt-BR", {
@@ -65,12 +76,13 @@
     corpo.innerHTML = "";
     dados.prescricao.forEach(function (linha) {
       var tr = document.createElement("tr");
+      var cor = coresZona[linha.zona] || "#666";
       tr.innerHTML =
-        "<td>Zona " + linha.zona + "</td>" +
+        "<td><span class=\"ponto-zona\" style=\"background:" + cor + "\"></span>Zona " + linha.zona + "</td>" +
         "<td>" + formatar(linha.area_ha, 2) + "</td>" +
         "<td>" + formatar(linha.ndvi_medio, 3) + "</td>" +
         "<td>" + formatar(linha.fator, 2) + "x</td>" +
-        "<td>" + formatar(linha.dose_l_ha, 1) + "</td>" +
+        "<td class=\"dose\">" + formatar(linha.dose_l_ha, 1) + "</td>" +
         "<td>" + formatar(linha.volume_litros, 1) + "</td>" +
         "<td>" + formatar(linha.custo, 2) + "</td>";
       corpo.appendChild(tr);
@@ -89,6 +101,7 @@
   }
 
   function carregarDemo() {
+    setCarregando(true);
     statusEl.textContent = "Carregando talhão de demonstração…";
     fetch("/api/demo")
       .then(function (r) { return r.json(); })
@@ -103,12 +116,14 @@
       })
       .catch(function () {
         statusEl.textContent = "Não foi possível carregar a demonstração. Verifique se o servidor está rodando.";
-      });
+      })
+      .finally(function () { setCarregando(false); });
   }
 
   function analisarPoligono() {
     if (!poligonoAtual) return;
     var corpo = Object.assign({ poligono: poligonoAtual }, parametros());
+    setCarregando(true);
     statusEl.textContent = "Calculando prescrição…";
     fetch("/api/analisar", {
       method: "POST",
@@ -119,7 +134,8 @@
       .then(mostrarAnalise)
       .catch(function () {
         statusEl.textContent = "Erro ao calcular a prescrição.";
-      });
+      })
+      .finally(function () { setCarregando(false); });
   }
 
   mapa.on(L.Draw.Event.CREATED, function (evento) {
@@ -131,7 +147,7 @@
     analisarPoligono();
   });
 
-  el("btn-demo").addEventListener("click", carregarDemo);
+  btnDemo.addEventListener("click", carregarDemo);
   el("btn-limpar").addEventListener("click", function () {
     camadasDesenhadas.clearLayers();
     if (camadaZonas) mapa.removeLayer(camadaZonas);
