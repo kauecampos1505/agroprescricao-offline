@@ -1,0 +1,18 @@
+services:
+  agroprescricao:
+    build: .
+    container_name: agroprescricao-offline
+    ports:
+      - "8000:8000"
+    volumes:
+      # Talhões, downloads do Sentinel-2 e saídas persistem no host.
+      - ./data:/app/data
+      - ./saida-demo:/app/saida-demo
+    environment:
+      # Credenciais do Copernicus Data Space (conta gratuita).
+      # Preencha no arquivo .env (não versionado) quando for baixar
+      # imagens reais do Sentinel-2. Sem elas, o modo de demonstração
+      # funciona normalmente.
+      - COPERNICUS_USER=${COPERNICUS_USER:-}
+      - COPERNICUS_PASSWORD=${COPERNICUS_PASSWORD:-}
+    restart: unless-stopped
